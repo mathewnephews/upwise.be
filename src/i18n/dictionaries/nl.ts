@@ -13,6 +13,7 @@ const nl: Dictionary = {
     providers: "Voor opleiders",
     book: "Opleiding boeken",
     language: "Taal",
+    theme: "Licht of donker weergeven",
   },
   home: {
     slogan: "Vind. Vergelijk. Boek. Leer.",
@@ -41,6 +42,18 @@ const nl: Dictionary = {
     pTitle: "Ben je opleider?",
     pText: "Vul je lege plaatsen en bereik bedrijven in heel België die klaar zijn om te boeken.",
     pCta: "Word partner",
+    coursesCount: { one: "1 opleiding", other: "{n} opleidingen" },
+    cities: "plaatsen in België",
+    look: "Bekijken",
+    faqTitle: "Veelgestelde vragen",
+    faq: [
+      { q: "Wat kost Upwise voor mijn bedrijf?", a: "Zoeken, vergelijken en een incompany-offerte aanvragen is gratis. Je betaalt alleen de opleiding die je boekt." },
+      { q: "Wat betekent \"prijs op aanvraag\"?", a: "De opleider toont dan geen vaste prijs online. Je boeking is eerst een aanvraag: ze wordt pas definitief nadat de opleider de prijs heeft bevestigd." },
+      { q: "Van wie krijg ik de factuur?", a: "Van MCL Opleidingen, het bedrijf achter Upwise. Dat geldt ook voor opleidingen van andere opleiders, zodat je met één partij te maken hebt." },
+      { q: "Hoe weet ik of een opleider erkend is?", a: "We controleren elke opleider en de erkenningen die hij opgeeft voor zijn aanbod online komt. Je vindt ze op de pagina van de opleider." },
+      { q: "Hoe bepalen jullie de volgorde?", a: "Standaard staat de eerstvolgende datum met vrije plaatsen bovenaan. MCL Opleidingen biedt zelf ook opleidingen aan, maar krijgt geen verborgen voorrang. Betaalde zichtbaarheid krijgt altijd een label." },
+      { q: "Kan de opleiding bij ons op locatie?", a: "Ja. Vertel ons het onderwerp, het aantal deelnemers en de periode. Passende opleiders sturen je een offerte en jij kiest." },
+    ],
   },
   search: {
     rankingNote: "Gesorteerd volgens je keuze. Gesponsorde aanbiedingen zijn altijd zo aangeduid.",

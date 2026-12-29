@@ -13,6 +13,7 @@ const fr: Dictionary = {
     providers: "Pour les organismes de formation",
     book: "Réserver",
     language: "Langue",
+    theme: "Affichage clair ou sombre",
   },
   home: {
     slogan: "Trouvez. Comparez. Réservez. Formez-vous.",
@@ -41,6 +42,18 @@ const fr: Dictionary = {
     pTitle: "Vous êtes organisme de formation ?",
     pText: "Remplissez vos places libres et touchez des entreprises de toute la Belgique prêtes à réserver.",
     pCta: "Devenir partenaire",
+    coursesCount: { one: "1 formation", other: "{n} formations" },
+    cities: "lieux en Belgique",
+    look: "Voir",
+    faqTitle: "Questions fréquentes",
+    faq: [
+      { q: "Combien coûte Upwise pour mon entreprise ?", a: "Chercher, comparer et demander une offre en entreprise est gratuit. Vous payez uniquement la formation que vous réservez." },
+      { q: "Que signifie « prix sur demande » ?", a: "L'organisme n'affiche pas de prix fixe en ligne. Votre réservation est d'abord une demande : elle devient définitive une fois que l'organisme a confirmé le prix." },
+      { q: "Qui m'envoie la facture ?", a: "MCL Opleidingen, l'entreprise derrière Upwise. C'est aussi le cas pour les formations d'autres organismes : vous avez donc un seul interlocuteur." },
+      { q: "Comment savoir si un organisme est agréé ?", a: "Nous vérifions chaque organisme et les agréments qu'il déclare avant la mise en ligne de son offre. Vous les trouvez sur la page de l'organisme." },
+      { q: "Comment l'ordre est-il déterminé ?", a: "Par défaut, la prochaine date avec des places libres vient en premier. MCL Opleidingen propose aussi ses propres formations, mais sans priorité cachée. La visibilité payante est toujours signalée." },
+      { q: "La formation peut-elle avoir lieu chez nous ?", a: "Oui. Indiquez le thème, le nombre de participants et la période. Les organismes concernés vous envoient une offre et vous choisissez." },
+    ],
   },
   search: {
     rankingNote: "Trié selon votre choix. Les offres sponsorisées sont toujours indiquées comme telles.",

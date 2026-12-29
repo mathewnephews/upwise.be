@@ -88,53 +88,53 @@ export function CategoryIcon({ name }: { name: string }) {
 /** Illustration of a trainer at a whiteboard with participants in hard hats. */
 export function HeroArt({ label }: { label: string }) {
   const seats: [number, string, boolean][] = [
-    [110, "#ff6f59", false],
-    [220, "#f4f6ff", true],
-    [420, "#ff6f59", false],
+    [110, "#e08a6d", false],
+    [220, "#f5f8fb", true],
+    [420, "#e08a6d", false],
   ];
   return (
     <svg viewBox="0 0 520 420" role="img" aria-label={label}>
       <defs>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3546f0" />
-          <stop offset="1" stopColor="#1b29b8" />
+          <stop offset="0" stopColor="#3f6f9c" />
+          <stop offset="1" stopColor="#2c5277" />
         </linearGradient>
       </defs>
       <rect width="520" height="420" rx="26" fill="url(#wall)" />
-      <rect y="318" width="520" height="102" fill="#1520a0" />
-      <rect y="394" width="520" height="26" fill="#121a86" />
-      <rect x="300" y="30" width="190" height="130" rx="10" fill="#5a68ff" opacity=".55" />
-      <path d="M395 30v130M300 95h190" stroke="#2335e0" strokeWidth="6" />
-      <rect x="44" y="52" width="230" height="150" rx="8" fill="#f4f6ff" />
-      <rect x="44" y="196" width="230" height="10" rx="3" fill="#c9cff5" />
-      <path d="M70 172l38-40 30 22 44-54 46 30" fill="none" stroke="#2335e0" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="182" cy="100" r="9" fill="#ffcf3a" />
-      <rect x="66" y="70" width="70" height="9" rx="4" fill="#c9cff5" />
-      <ellipse cx="320" cy="320" rx="46" ry="8" fill="#0d157a" />
-      <rect x="298" y="210" width="44" height="108" rx="20" fill="#ffcf3a" />
-      <path d="M320 210v108" stroke="#e0ad15" strokeWidth="3" />
-      <rect x="304" y="290" width="13" height="30" rx="5" fill="#121429" />
-      <rect x="323" y="290" width="13" height="30" rx="5" fill="#121429" />
+      <rect y="318" width="520" height="102" fill="#2a4358" />
+      <rect y="394" width="520" height="26" fill="#22384a" />
+      <rect x="300" y="30" width="190" height="130" rx="10" fill="#7fa9d1" opacity=".55" />
+      <path d="M395 30v130M300 95h190" stroke="#1f5da0" strokeWidth="6" />
+      <rect x="44" y="52" width="230" height="150" rx="8" fill="#f5f8fb" />
+      <rect x="44" y="196" width="230" height="10" rx="3" fill="#cddae6" />
+      <path d="M70 172l38-40 30 22 44-54 46 30" fill="none" stroke="#1f5da0" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="182" cy="100" r="9" fill="#f2b661" />
+      <rect x="66" y="70" width="70" height="9" rx="4" fill="#cddae6" />
+      <ellipse cx="320" cy="320" rx="46" ry="8" fill="#1e3242" />
+      <rect x="298" y="210" width="44" height="108" rx="20" fill="#f2b661" />
+      <path d="M320 210v108" stroke="#d9983c" strokeWidth="3" />
+      <rect x="304" y="290" width="13" height="30" rx="5" fill="#243746" />
+      <rect x="323" y="290" width="13" height="30" rx="5" fill="#243746" />
       <circle cx="320" cy="188" r="20" fill="#f0b48c" />
-      <path d="M300 182a20 20 0 0 1 40 0z" fill="#121429" />
-      <path d="M298 226l-48-40" stroke="#ffcf3a" strokeWidth="12" strokeLinecap="round" />
+      <path d="M300 182a20 20 0 0 1 40 0z" fill="#243746" />
+      <path d="M298 226l-48-40" stroke="#f2b661" strokeWidth="12" strokeLinecap="round" />
       <circle cx="248" cy="184" r="7" fill="#f0b48c" />
       {seats.map(([x, desk, alt]) => (
         <g key={x}>
-          <ellipse cx={x} cy="392" rx="56" ry="8" fill="#0b1170" />
-          <rect x={x - 40} y="330" width="80" height="58" rx="18" fill={alt ? "#7c88ff" : "#3d4be6"} />
+          <ellipse cx={x} cy="392" rx="56" ry="8" fill="#1e3242" />
+          <rect x={x - 40} y="330" width="80" height="58" rx="18" fill={alt ? "#8fb4d8" : "#4d82b5"} />
           <circle cx={x} cy="310" r="22" fill={alt ? "#8a5a3c" : "#f0b48c"} />
-          <path d={`M${x - 27} 306a27 24 0 0 1 54 0z`} fill="#ffcf3a" />
-          <rect x={x - 31} y="303" width="62" height="7" rx="3" fill="#e0ad15" />
+          <path d={`M${x - 27} 306a27 24 0 0 1 54 0z`} fill="#f2b661" />
+          <rect x={x - 31} y="303" width="62" height="7" rx="3" fill="#d9983c" />
           <rect x={x - 46} y="362" width="92" height="12" rx="4" fill={desk} />
         </g>
       ))}
       <g transform="translate(400 222)">
         <rect width="88" height="60" rx="8" fill="#fff" />
-        <rect x="10" y="12" width="44" height="8" rx="4" fill="#2335e0" />
-        <rect x="10" y="28" width="66" height="6" rx="3" fill="#c9cff5" />
-        <rect x="10" y="40" width="50" height="6" rx="3" fill="#c9cff5" />
-        <circle cx="72" cy="16" r="8" fill="#ffcf3a" />
+        <rect x="10" y="12" width="44" height="8" rx="4" fill="#1f5da0" />
+        <rect x="10" y="28" width="66" height="6" rx="3" fill="#cddae6" />
+        <rect x="10" y="40" width="50" height="6" rx="3" fill="#cddae6" />
+        <circle cx="72" cy="16" r="8" fill="#f2b661" />
       </g>
     </svg>
   );
