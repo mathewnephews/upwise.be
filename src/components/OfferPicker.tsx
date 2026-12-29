@@ -100,7 +100,7 @@ export function OfferPicker({ lang, slug, offers, t }: Props) {
               <br />
               {where(offer)}
             </div>
-            <Schedule date={session.date} days={session.days} venue={session.venue} city={where(offer)} lang={lang} />
+            <Schedule session={session} city={where(offer)} lang={lang} t={t} />
             <div className="field small" style={{ fontWeight: 600 }}>
               {t.course.participants}
               <div className="stepper">

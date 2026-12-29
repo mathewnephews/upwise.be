@@ -148,6 +148,8 @@ export const sessions = sqliteTable(
     externalId: text("external_id"),
     /** Every day of the session with its hours, first day included; null when not known. */
     days: text("days", { mode: "json" }).$type<SessionDay[]>(),
+    /** Days a participant may also be given, on top of `days`; the provider agrees which. */
+    extraDays: text("extra_days", { mode: "json" }).$type<SessionDay[]>(),
     /** Street address of the venue, if known. */
     venue: text("venue"),
   },

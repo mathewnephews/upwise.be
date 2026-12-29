@@ -44,7 +44,7 @@ export default async function BookingDone({ params }: PageProps<"/[lang]/booking
             place: place(b.session, t),
           })}
         </p>
-        <Schedule date={b.session.date} days={b.session.days} venue={b.session.venue} city={place(b.session, t)} lang={lang} />
+        <Schedule session={b.session} city={place(b.session, t)} lang={lang} t={t} />
         <p>
           {t.done.reference}: <b>{b.reference}</b>
         </p>

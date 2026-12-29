@@ -50,7 +50,7 @@ export function BookingStart({ lang, course, vatRateBps, t }: StartProps) {
             {offer.provider}
             <br />
             {place(offer, t)} · {t.common.languages[offer.language]}
-            <Schedule date={session.date} days={session.days} venue={session.venue} city={place(offer, t)} lang={lang} />
+            <Schedule session={session} city={place(offer, t)} lang={lang} t={t} />
           </div>
         </>
       }

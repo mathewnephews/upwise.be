@@ -253,12 +253,14 @@ function duration(title: string, category: string): L3 | null {
 }
 
 /**
- * The days of a session as the visitor should see them, or null to show only the start date:
- * - individual courses list several possible slots, not days that everyone attends;
- * - a day before the start date is a mistake in the registration system.
+ * The days of a session as the visitor should see them:
+ * - individual courses: the first day, with the others as possible extra days, because a
+ *   participant does not attend them all;
+ * - a day before the start date is a mistake in the registration system: show the start date only.
  */
-function realDays(title: string, start: string, days: Day[]): Day[] | null {
-  return /individue/i.test(title) || days[0].date !== start ? null : days;
+function realDays(title: string, start: string, days: Day[]): { days: Day[] | null; extraDays: Day[] | null } {
+  if (days[0].date !== start) return { days: null, extraDays: null };
+  return /individue/i.test(title) ? { days: days.slice(0, 1), extraDays: days.slice(1) } : { days, extraDays: null };
 }
 
 /** Duration from the registration pages, when every date of the course has the same number of days. */
@@ -379,7 +381,7 @@ async function main() {
           const d = x.registrationId ? details[x.registrationId] : undefined;
           return {
             offerId: offer.id, startDate: x.date, seatsTotal: x.seatsLeft, seatsTaken: 0, externalId: x.registrationId,
-            days: d ? realDays(c.title, x.date, d.days) : null, venue: d?.venue ?? null,
+            ...(d ? realDays(c.title, x.date, d.days) : { days: null, extraDays: null }), venue: d?.venue ?? null,
           };
         }),
       );

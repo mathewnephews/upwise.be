@@ -102,6 +102,8 @@ const en = {
   },
   course: {
     days: { one: "1 day", other: "{n} days" },
+    extraDays: "Possible extra days:",
+    extraDaysNote: "The provider agrees with you whether you need one of these days.",
     audience: "Who it's for",
     requirements: "Entry requirements",
     certificate: "Certificate",

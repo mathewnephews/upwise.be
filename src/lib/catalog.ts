@@ -21,6 +21,7 @@ export type SessionInfo = {
   seatsTotal: number;
   /** Hours per day and the address. Only filled for a single course, to keep the search page light. */
   days: SessionDay[] | null;
+  extraDays: SessionDay[] | null;
   venue: string | null;
 };
 export type OfferInfo = {
@@ -122,6 +123,7 @@ async function loadCatalog(lang: Locale, courseSlug?: string): Promise<CourseInf
         seatsTotal: r.session.seatsTotal,
         seatsLeft: r.session.seatsTotal - r.session.seatsTaken,
         days: courseSlug ? r.session.days : null,
+        extraDays: courseSlug ? r.session.extraDays : null,
         venue: courseSlug ? r.session.venue : null,
       });
     }
@@ -226,6 +228,7 @@ export async function getSession(lang: Locale, sessionId: number) {
     id: r.session.id,
     date: r.session.startDate,
     days: r.session.days,
+    extraDays: r.session.extraDays,
     venue: r.session.venue,
     seatsLeft: r.session.seatsTotal - r.session.seatsTaken,
     courseSlug: r.course.slug,
