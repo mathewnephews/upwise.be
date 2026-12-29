@@ -130,6 +130,9 @@ export const offers = sqliteTable(
 );
 
 /** A dated session of an offer with a limited number of seats. */
+/** One day of a session, with local start and end times (HH:MM). */
+export type SessionDay = { date: string; start: string; end: string };
+
 export const sessions = sqliteTable(
   "sessions",
   {
@@ -143,6 +146,12 @@ export const sessions = sqliteTable(
     seatsTaken: integer("seats_taken").notNull().default(0),
     /** The session's id in the provider's own registration system, if known. */
     externalId: text("external_id"),
+    /** Every day of the session with its hours, first day included; null when not known. */
+    days: text("days", { mode: "json" }).$type<SessionDay[]>(),
+    /** Days a participant may also be given, on top of `days`; the provider agrees which. */
+    extraDays: text("extra_days", { mode: "json" }).$type<SessionDay[]>(),
+    /** Street address of the venue, if known. */
+    venue: text("venue"),
   },
   (t) => [index("sessions_offer_idx").on(t.offerId), index("sessions_date_idx").on(t.startDate)],
 );

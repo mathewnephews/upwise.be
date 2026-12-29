@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-const KEY = "upwise-role";
+import { readRole, saveRole } from "@/lib/role-memory";
 
 /** Shows the role choice once per browser, on the first visit to the home page. */
 export function RoleDialog(p: { title: string; text: string; browse: string; note: string; close: string; children: React.ReactNode }) {
@@ -10,11 +9,7 @@ export function RoleDialog(p: { title: string; text: string; browse: string; not
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem(KEY)) return;
-    } catch {
-      return; // Storage blocked: without a memory it would open on every visit, so leave it out.
-    }
+    if (readRole()) return;
     const timer = setTimeout(() => {
       // Don't interrupt someone who already started typing or scrolled on.
       const busy = document.activeElement?.matches("input, select, textarea") || window.scrollY > 200;
@@ -25,10 +20,9 @@ export function RoleDialog(p: { title: string; text: string; browse: string; not
     return () => clearTimeout(timer);
   }, []);
 
+  // Closing without a choice. The role page itself saves the role.
   const remember = () => {
-    try {
-      localStorage.setItem(KEY, "seen");
-    } catch {}
+    if (!readRole()) saveRole("seen");
   };
   const close = () => ref.current?.close();
 

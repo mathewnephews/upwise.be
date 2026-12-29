@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Schedule } from "@/components/Schedule";
 import { place } from "@/lib/search";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -43,6 +44,7 @@ export default async function BookingDone({ params }: PageProps<"/[lang]/booking
             place: place(b.session, t),
           })}
         </p>
+        <Schedule session={b.session} city={place(b.session, t)} lang={lang} t={t} />
         <p>
           {t.done.reference}: <b>{b.reference}</b>
         </p>

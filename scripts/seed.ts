@@ -6,7 +6,7 @@
  *
  * The calendar lists courses, dates, places and free seats, but no prices or descriptions.
  * Offers are therefore saved without a price ("price on request"), and each course gets a
- * short description of its category.
+ * short description from course-texts.ts, or its category's text when none fits.
  */
 import { readFileSync } from "node:fs";
 import { createClient } from "@libsql/client";
@@ -14,7 +14,9 @@ import { drizzle } from "drizzle-orm/libsql";
 import * as s from "../src/db/schema";
 import { commissionBps } from "../src/lib/commercial";
 import { provinceRegion } from "../src/lib/markets";
+import { courseText } from "./course-texts";
 import type { McCourse } from "./import-mcl";
+import { readDetails, type Day, type McDetails } from "./import-mcl-details";
 
 const client = createClient({
   url: process.env.DATABASE_URL ?? "file:./data/upwise.db",
@@ -211,6 +213,28 @@ const provider = {
     "Approved training in forklifts, safety, first aid and Code 95. Hands-on, with instructors who know the shop floor, at their own sites or at your company.",
 };
 
+/**
+ * Who a course is for, from MCL's own topic pages (mclopleidingen.be/opleidingen/heftruck, /ehbo
+ * and /veiligheid). MCL has no page per course, so this stays at topic level.
+ */
+function audienceOf(title: string, category: string): L3 | null {
+  if (/heftruck|chariot [ée]l[ée]vateur/i.test(title)) {
+    return [
+      "Beginners en ervaren bestuurders die hun kennis willen opfrissen, zoals magazijnmedewerkers, chauffeurs en logistiek medewerkers.",
+      "Débutants et conducteurs expérimentés qui veulent rafraîchir leurs connaissances, comme les magasiniers, chauffeurs et collaborateurs logistiques.",
+      "Beginners and experienced drivers who want to refresh their knowledge, such as warehouse staff, truck drivers and logistics staff.",
+    ];
+  }
+  if (category !== "Code 95" && /EHBO/.test(title)) {
+    return [
+      "Particulieren, medewerkers van bedrijven en verenigingen die in noodsituaties willen kunnen helpen.",
+      "Particuliers, collaborateurs d'entreprises et associations qui veulent pouvoir aider en cas d'urgence.",
+      "Individuals, company staff and associations who want to be able to help in an emergency.",
+    ];
+  }
+  return null;
+}
+
 /** Courses taught in French have a French title on MCL's calendar. */
 const isFrench = (t: string) =>
   /^(Chariot|Nacelle|Pont Roulant|Arrimage|Temps de|Situation d|Conduite|Code de la route|Premiers Secours)/i.test(t);
@@ -228,9 +252,32 @@ function duration(title: string, category: string): L3 | null {
   return null;
 }
 
+/**
+ * The days of a session as the visitor should see them:
+ * - individual courses: the first day, with the others as possible extra days, because a
+ *   participant does not attend them all;
+ * - a day before the start date is a mistake in the registration system: show the start date only.
+ */
+function realDays(title: string, start: string, days: Day[]): { days: Day[] | null; extraDays: Day[] | null } {
+  if (days[0].date !== start) return { days: null, extraDays: null };
+  return /individue/i.test(title) ? { days: days.slice(0, 1), extraDays: days.slice(1) } : { days, extraDays: null };
+}
+
+/** Duration from the registration pages, when every date of the course has the same number of days. */
+function daysOf(c: McCourse, details: McDetails): L3 | null {
+  if (/individue/i.test(c.title)) return null;
+  const counts = new Set(c.sessions.flatMap((x) => (x.registrationId && details[x.registrationId]?.days.length) || []));
+  if (counts.size !== 1) return null;
+  const [n] = counts;
+  return [`${n} ${n === 1 ? "dag" : "dagen"}`, `${n} ${n === 1 ? "jour" : "jours"}`, `${n} ${n === 1 ? "day" : "days"}`];
+}
+
 function certificate(title: string, category: string): L3 | null {
   if (category === "Code 95") return ["Attest Code 95 (7 uur)", "Attestation Code 95 (7 heures)", "Code 95 certificate (7 hours)"];
   if (/^VCA (Basis|VOL)/.test(title)) return ["VCA-diploma, 10 jaar geldig", "Diplôme VCA, valable 10 ans", "VCA diploma, valid 10 years"];
+  // MCL's topic pages promise these certificates.
+  if (/heftruck|chariot [ée]l[ée]vateur/i.test(title)) return ["Officieel heftruckcertificaat", "Certificat officiel de cariste", "Official forklift certificate"];
+  if (/EHBO/.test(title)) return ["Officieel EHBO-certificaat", "Certificat officiel de secourisme", "Official first aid certificate"];
   return null;
 }
 
@@ -277,6 +324,7 @@ async function main() {
   );
   const [prov] = await db.insert(s.providers).values({ ...provider, verified: true }).returning({ id: s.providers.id });
 
+  const details = readDetails();
   const slugs = new Set<string>();
   let offerCount = 0;
   let sessionCount = 0;
@@ -290,10 +338,18 @@ async function main() {
     let slug = slugify(c.title);
     for (let i = 2; slugs.has(slug); i++) slug = `${slugify(c.title)}-${i}`;
     slugs.add(slug);
-    const summary = summaryByMclCategory[c.category] ?? cat.summary;
+    const own = courseText(c.title);
+    const general = summaryByMclCategory[c.category];
+    // Code 95 modules also mention that they count towards the mandatory hours.
+    const summary: L3 = own
+      ? c.category === "Code 95"
+        ? [`${own[0]} ${general[0]}`, `${own[1]} ${general[1]}`, `${own[2]} ${general[2]}`]
+        : own
+      : (general ?? cat.summary);
     const req = requirementsByMclCategory[c.category];
-    const dur = duration(c.title, c.category);
+    const dur = duration(c.title, c.category) ?? daysOf(c, details);
     const cert = certificate(c.title, c.category);
+    const audience = audienceOf(c.title, c.category) ?? cat.audience;
     const [course] = await db
       .insert(s.courses)
       .values({
@@ -303,7 +359,7 @@ async function main() {
         summaryNl: summary[0], summaryFr: summary[1], summaryEn: summary[2],
         durationNl: dur?.[0], durationFr: dur?.[1], durationEn: dur?.[2],
         certificateNl: cert?.[0], certificateFr: cert?.[1], certificateEn: cert?.[2],
-        audienceNl: cat.audience[0], audienceFr: cat.audience[1], audienceEn: cat.audience[2],
+        audienceNl: audience[0], audienceFr: audience[1], audienceEn: audience[2],
         requirementsNl: req?.[0], requirementsFr: req?.[1], requirementsEn: req?.[2],
       })
       .returning({ id: s.courses.id });
@@ -321,7 +377,13 @@ async function main() {
         .returning({ id: s.offers.id });
       // The calendar shows free seats only, not the group size.
       await db.insert(s.sessions).values(
-        list.map((x) => ({ offerId: offer.id, startDate: x.date, seatsTotal: x.seatsLeft, seatsTaken: 0, externalId: x.registrationId })),
+        list.map((x) => {
+          const d = x.registrationId ? details[x.registrationId] : undefined;
+          return {
+            offerId: offer.id, startDate: x.date, seatsTotal: x.seatsLeft, seatsTaken: 0, externalId: x.registrationId,
+            ...(d ? realDays(c.title, x.date, d.days) : { days: null, extraDays: null }), venue: d?.venue ?? null,
+          };
+        }),
       );
       offerCount++;
       sessionCount += list.length;

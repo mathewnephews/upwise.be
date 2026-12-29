@@ -50,6 +50,20 @@
       "when": 1797602729697,
       "tag": "0006_portals",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798543053153,
+      "tag": "0007_session_days",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798543516170,
+      "tag": "0008_session_extra_days",
+      "breakpoints": true
     }
   ]
 }

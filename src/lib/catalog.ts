@@ -3,7 +3,7 @@ import { and, asc, eq, gte, inArray, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { pick, type Locale } from "@/i18n/config";
 import { todayIso } from "@/i18n/format";
-import type { Country, CourseFormat, Region, TeachLanguage } from "@/db/schema";
+import type { Country, CourseFormat, Region, SessionDay, TeachLanguage } from "@/db/schema";
 import { activeCountries } from "./markets";
 import { filterCourses, type SearchFilters } from "./search";
 
@@ -14,7 +14,16 @@ export async function getCategories(lang: Locale): Promise<Category[]> {
   return rows.map((r) => ({ id: r.id, icon: r.icon, name: pick(r, "name", lang), desc: pick(r, "desc", lang) }));
 }
 
-export type SessionInfo = { id: number; date: string; seatsLeft: number; seatsTotal: number };
+export type SessionInfo = {
+  id: number;
+  date: string;
+  seatsLeft: number;
+  seatsTotal: number;
+  /** Hours per day and the address. Only filled for a single course, to keep the search page light. */
+  days: SessionDay[] | null;
+  extraDays: SessionDay[] | null;
+  venue: string | null;
+};
 export type OfferInfo = {
   id: number;
   provider: string;
@@ -113,6 +122,9 @@ async function loadCatalog(lang: Locale, courseSlug?: string): Promise<CourseInf
         date: r.session.startDate,
         seatsTotal: r.session.seatsTotal,
         seatsLeft: r.session.seatsTotal - r.session.seatsTaken,
+        days: courseSlug ? r.session.days : null,
+        extraDays: courseSlug ? r.session.extraDays : null,
+        venue: courseSlug ? r.session.venue : null,
       });
     }
   }
@@ -215,6 +227,9 @@ export async function getSession(lang: Locale, sessionId: number) {
   return {
     id: r.session.id,
     date: r.session.startDate,
+    days: r.session.days,
+    extraDays: r.session.extraDays,
+    venue: r.session.venue,
     seatsLeft: r.session.seatsTotal - r.session.seatsTaken,
     courseSlug: r.course.slug,
     courseTitle: pick(r.course, "title", lang),
