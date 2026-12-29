@@ -3,8 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseCard } from "@/components/CourseCard";
 import { CategoryIcon, HeroArt } from "@/components/Icons";
+import { RoleChoice } from "@/components/RoleChoice";
+import { RoleDialog } from "@/components/RoleDialog";
+import { roleContent } from "@/content/roles";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { plural } from "@/i18n/format";
 import { getCategories, getCities, getStats, searchCourses } from "@/lib/catalog";
 import { regions } from "@/lib/markets";
 
@@ -15,6 +19,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
+  const role = roleContent[lang];
   const [cats, cities, stats, soon] = await Promise.all([
     getCategories(lang),
     getCities(),
@@ -27,6 +32,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <RoleDialog title={role.title} text={role.text} browse={role.browse} note={role.note} close={role.close}>
+        <RoleChoice lang={lang} />
+      </RoleDialog>
       <section className="hero band">
         <div className="wrap">
           <div>
@@ -65,7 +73,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="facts">
               <div><b>{stats.courses}</b><span>{t.home.courseTypes}</span></div>
               <div><b>{stats.offers}</b><span>{t.home.offers}</span></div>
-              <div><b>{stats.providers}</b><span>{t.home.providers}</span></div>
+              {/* A lone provider is no selling point; show the number of places until there are more. */}
+              {stats.providers > 1 ? (
+                <div><b>{stats.providers}</b><span>{t.home.providers}</span></div>
+              ) : (
+                <div><b>{cities.length}</b><span>{t.home.cities}</span></div>
+              )}
             </div>
           </div>
           <HeroArt label={t.home.title} />
@@ -81,13 +94,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <CategoryIcon name={c.icon} />
                 <span>{c.name}</span>
                 <small>{c.desc}</small>
+                <span className="count">
+                  {plural(t.home.coursesCount, soon.filter((x) => x.categoryId === c.id).length)}
+                  <span className="look"> · {t.home.look} →</span>
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="band paleband" id="how">
+      <section className="band paleband">
+        <div className="wrap">
+          <h2>{role.title}</h2>
+          <p className="mute">{role.text}</p>
+          <RoleChoice lang={lang} />
+        </div>
+      </section>
+
+      <section className="band" id="how">
         <div className="wrap">
           <h2>{t.home.howTitle}</h2>
           <div className="steps">
@@ -102,7 +127,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band paleband">
         <div className="wrap">
           <div className="row between">
             <h2>{t.home.soon}</h2>
@@ -118,12 +143,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      <section className="band" id="faq">
+        <div className="wrap">
+          <h2>{t.home.faqTitle}</h2>
+          <div className="faq">
+            {t.home.faq.map((x) => (
+              <details className="panel" key={x.q}>
+                <summary>{x.q}</summary>
+                <p>{x.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="band sunband">
         <div className="wrap split">
           <div>
             <h2>{t.home.icTitle}</h2>
             <p>{t.home.icText}</p>
-            <Link className="btn dark" href={`/${lang}/in-company`}>
+            <Link className="btn light" href={`/${lang}/in-company`}>
               {t.home.icCta}
             </Link>
           </div>

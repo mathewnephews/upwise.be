@@ -6,7 +6,9 @@ The site is available in Dutch (`/nl`), French (`/fr`) and English (`/en`).
 
 ## What's in this version
 
-- **Home**: search on topic, place and date, categories, courses starting soon.
+- **Home**: search on topic, place and date, categories, role choice, how it works, courses starting soon and frequently asked questions. On the first visit a pop-up asks for the visitor's role (`src/components/RoleDialog.tsx`).
+- **Role pages** (`/[lang]/for/[role]`): what Upwise does for HR, prevention advisers, business owners, temp agencies, training centres and independent trainers. Texts in `src/content/roles.ts`.
+- **Light and dark view**: follows the device until the visitor uses the switch in the header. All colours are set once, at the top of `src/app/globals.css`.
 - **Search** (`/[lang]/courses`): filters for category, country, city, format, teaching language, max price and start date, plus sorting. Filtering runs in the browser on the loaded catalogue (`src/lib/search.ts`); move it to SQL once the catalogue grows large.
 - **Course page** (`/[lang]/courses/[slug]`): every provider's offer side by side, with dates, seats left and a booking summary.
 - **Booking** (`/[lang]/courses/[slug]/book`): company details and participant names. Seats are reserved in a database transaction, so two people can't book the last seat at the same time.

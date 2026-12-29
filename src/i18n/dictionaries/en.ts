@@ -11,6 +11,7 @@ const en = {
     providers: "For training providers",
     book: "Book training",
     language: "Language",
+    theme: "Switch light or dark view",
   },
   home: {
     slogan: "Find. Compare. Book. Train.",
@@ -39,6 +40,18 @@ const en = {
     pTitle: "Are you a training provider?",
     pText: "Fill your empty seats and reach companies across Belgium that are ready to book.",
     pCta: "Become a partner",
+    coursesCount: { one: "1 course", other: "{n} courses" },
+    cities: "places in Belgium",
+    look: "View",
+    faqTitle: "Frequently asked questions",
+    faq: [
+      { q: "What does Upwise cost my company?", a: "Searching, comparing and asking for an in-company quote is free. You only pay for the course you book." },
+      { q: "What does \"price on request\" mean?", a: "The provider shows no fixed price online. Your booking starts as a request and only becomes final once the provider has confirmed the price." },
+      { q: "Who sends me the invoice?", a: "MCL Opleidingen, the company behind Upwise. That also goes for courses from other providers, so you deal with one party." },
+      { q: "How do I know a provider is recognised?", a: "We check every provider and the recognitions it states before its offers go online. You find them on the provider's page." },
+      { q: "How do you decide the order?", a: "By default, the next date with free seats comes first. MCL Opleidingen also offers its own courses, but gets no hidden priority. Paid visibility always carries a label." },
+      { q: "Can the course take place at our site?", a: "Yes. Tell us the topic, the number of participants and the period. Matching providers send you a quote and you choose." },
+    ],
   },
   search: {
     rankingNote: "Sorted the way you chose. Sponsored offers are always labelled.",

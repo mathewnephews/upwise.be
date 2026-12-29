@@ -28,8 +28,8 @@ export default async function BookingDone({ params }: PageProps<"/[lang]/booking
     <section className="band">
       <div className="wrap centered">
         <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
-          <circle cx="42" cy="42" r="40" fill="#ffcf3a" />
-          <path d="M26 43l11 11 22-24" fill="none" stroke="#121429" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="42" cy="42" r="40" fill="var(--sun)" />
+          <path d="M26 43l11 11 22-24" fill="none" stroke="var(--blue)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <h1>{b.paymentStatus === "failed" ? t.payment.failed : t.done.title}</h1>
         {b.paymentStatus !== "none" && (

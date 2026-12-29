@@ -21,7 +21,7 @@ export default async function Partners({ params }: PageProps<"/[lang]/partners">
           <div>
             <h1>{p.title}</h1>
             <p className="lead">{p.lead}</p>
-            <a className="btn" href="#apply">{p.cta}</a>
+            <a className="btn light" href="#apply">{p.cta}</a>
           </div>
           <div className="facts" style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 20 }}>
             {p.facts.map(([b, s]) => (

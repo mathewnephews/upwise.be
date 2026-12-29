@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { CategoryIcon } from "./Icons";
 import { LangSwitch } from "./LangSwitch";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Logo({ lang }: { lang: Locale }) {
   return (
@@ -28,6 +29,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
       <Link className="login" href={`/${lang}/login`} aria-label={t.nav.login} title={t.nav.login}>
         <CategoryIcon name="person" />
       </Link>
+      <ThemeToggle label={t.nav.theme} />
       <Suspense>
         <LangSwitch current={lang} label={t.nav.language} />
       </Suspense>
@@ -59,6 +61,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
         <div>
           <b>{t.footer.platform}</b>
           <Link href={`/${lang}#how`}>{t.footer.howItWorks}</Link>
+          <Link href={`/${lang}#faq`}>{t.home.faqTitle}</Link>
           <Link href={`/${lang}/info/ranking`}>{t.footer.ranking}</Link>
           <Link href={`/${lang}/info/terms`}>{t.footer.terms}</Link>
           <Link href={`/${lang}/info/privacy`}>{t.footer.privacy}</Link>

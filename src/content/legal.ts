@@ -86,7 +86,7 @@ const nl: Record<LegalPage, Doc> = {
         p: [
           "Bij een boeking: bedrijfsnaam, btw-nummer, naam, e-mailadres en telefoonnummer van de contactpersoon, en de namen van de deelnemers.",
           "Bij een incompany-aanvraag of een partneraanvraag: de gegevens die je in het formulier invult.",
-          "We gebruiken één functionele cookie om je taalkeuze te onthouden. We gebruiken geen advertentiecookies.",
+          "We gebruiken één functionele cookie om je taalkeuze te onthouden. Je keuze voor licht of donker en of je de rolkeuze al zag, bewaren we alleen in je eigen browser. We gebruiken geen advertentiecookies.",
         ],
       },
       {
@@ -204,7 +204,7 @@ const fr: Record<LegalPage, Doc> = {
         p: [
           "Lors d'une réservation : nom de l'entreprise, numéro de TVA, nom, adresse e-mail et téléphone de la personne de contact, et noms des participants.",
           "Lors d'une demande en entreprise ou d'une demande de partenariat : les données saisies dans le formulaire.",
-          "Nous utilisons un seul cookie fonctionnel pour retenir votre choix de langue. Nous n'utilisons pas de cookies publicitaires.",
+          "Nous utilisons un seul cookie fonctionnel pour retenir votre choix de langue. Votre choix d'affichage clair ou sombre et le fait que vous avez déjà vu le choix du rôle sont conservés uniquement dans votre navigateur. Nous n'utilisons pas de cookies publicitaires.",
         ],
       },
       {
@@ -322,7 +322,7 @@ const en: Record<LegalPage, Doc> = {
         p: [
           "For a booking: company name, VAT number, the contact person's name, e-mail and phone number, and the participants' names.",
           "For an in-company request or a partner application: the details you enter in the form.",
-          "We use one functional cookie to remember your language. We use no advertising cookies.",
+          "We use one functional cookie to remember your language. Your light or dark choice, and whether you have seen the role choice, are kept only in your own browser. We use no advertising cookies.",
         ],
       },
       {
