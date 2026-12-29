@@ -101,6 +101,7 @@ const en = {
     languages: { nl: "Dutch", fr: "French", en: "English" },
   },
   course: {
+    days: { one: "1 day", other: "{n} days" },
     audience: "Who it's for",
     requirements: "Entry requirements",
     certificate: "Certificate",

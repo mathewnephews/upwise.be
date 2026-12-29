@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { day, fill, money, plural } from "@/i18n/format";
 import type { OfferInfo } from "@/lib/catalog";
+import { Schedule } from "./Schedule";
 import { place } from "@/lib/search";
 
 type StartProps = {
@@ -48,7 +49,8 @@ export function BookingStart({ lang, course, vatRateBps, t }: StartProps) {
           <div className="small">
             {offer.provider}
             <br />
-            {day(session.date, lang)} · {place(offer, t)} · {t.common.languages[offer.language]}
+            {place(offer, t)} · {t.common.languages[offer.language]}
+            <Schedule date={session.date} days={session.days} venue={session.venue} city={place(offer, t)} lang={lang} />
           </div>
         </>
       }

@@ -82,7 +82,7 @@ The database file itself (`data/upwise.db`) is not committed. It's rebuilt from 
 | --- | --- |
 | `npm run db:generate` | Create a new migration after you change `schema.ts` |
 | `npm run db:migrate` | Apply migrations to the database in `DATABASE_URL` |
-| `npm run import:mcl` | Download the latest MCL calendar into `seed/mcl.json` |
+| `npm run import:mcl` | Download the latest MCL calendar into `seed/mcl.json`, and the hours, extra days and addresses of new dates into `seed/mcl-details.json` |
 | `npm run db:seed` | Wipe the database and load `seed/mcl.json` (this also deletes bookings) |
 | `npm run db:seed:demo` | Add the demo accounts and example data for the portals (`scripts/seed-demo.ts`) |
 | `npm run db:setup` | Migrate, seed and add the demo data |

@@ -103,6 +103,7 @@ const nl: Dictionary = {
     languages: { nl: "Nederlands", fr: "Frans", en: "Engels" },
   },
   course: {
+    days: { one: "1 dag", other: "{n} dagen" },
     audience: "Voor wie",
     requirements: "Toelatingsvoorwaarden",
     certificate: "Attest",

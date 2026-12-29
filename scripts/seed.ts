@@ -16,6 +16,7 @@ import { commissionBps } from "../src/lib/commercial";
 import { provinceRegion } from "../src/lib/markets";
 import { courseText } from "./course-texts";
 import type { McCourse } from "./import-mcl";
+import { readDetails, type Day, type McDetails } from "./import-mcl-details";
 
 const client = createClient({
   url: process.env.DATABASE_URL ?? "file:./data/upwise.db",
@@ -251,6 +252,24 @@ function duration(title: string, category: string): L3 | null {
   return null;
 }
 
+/**
+ * The days of a session as the visitor should see them, or null to show only the start date:
+ * - individual courses list several possible slots, not days that everyone attends;
+ * - a day before the start date is a mistake in the registration system.
+ */
+function realDays(title: string, start: string, days: Day[]): Day[] | null {
+  return /individue/i.test(title) || days[0].date !== start ? null : days;
+}
+
+/** Duration from the registration pages, when every date of the course has the same number of days. */
+function daysOf(c: McCourse, details: McDetails): L3 | null {
+  if (/individue/i.test(c.title)) return null;
+  const counts = new Set(c.sessions.flatMap((x) => (x.registrationId && details[x.registrationId]?.days.length) || []));
+  if (counts.size !== 1) return null;
+  const [n] = counts;
+  return [`${n} ${n === 1 ? "dag" : "dagen"}`, `${n} ${n === 1 ? "jour" : "jours"}`, `${n} ${n === 1 ? "day" : "days"}`];
+}
+
 function certificate(title: string, category: string): L3 | null {
   if (category === "Code 95") return ["Attest Code 95 (7 uur)", "Attestation Code 95 (7 heures)", "Code 95 certificate (7 hours)"];
   if (/^VCA (Basis|VOL)/.test(title)) return ["VCA-diploma, 10 jaar geldig", "Diplôme VCA, valable 10 ans", "VCA diploma, valid 10 years"];
@@ -303,6 +322,7 @@ async function main() {
   );
   const [prov] = await db.insert(s.providers).values({ ...provider, verified: true }).returning({ id: s.providers.id });
 
+  const details = readDetails();
   const slugs = new Set<string>();
   let offerCount = 0;
   let sessionCount = 0;
@@ -325,7 +345,7 @@ async function main() {
         : own
       : (general ?? cat.summary);
     const req = requirementsByMclCategory[c.category];
-    const dur = duration(c.title, c.category);
+    const dur = duration(c.title, c.category) ?? daysOf(c, details);
     const cert = certificate(c.title, c.category);
     const audience = audienceOf(c.title, c.category) ?? cat.audience;
     const [course] = await db
@@ -355,7 +375,13 @@ async function main() {
         .returning({ id: s.offers.id });
       // The calendar shows free seats only, not the group size.
       await db.insert(s.sessions).values(
-        list.map((x) => ({ offerId: offer.id, startDate: x.date, seatsTotal: x.seatsLeft, seatsTaken: 0, externalId: x.registrationId })),
+        list.map((x) => {
+          const d = x.registrationId ? details[x.registrationId] : undefined;
+          return {
+            offerId: offer.id, startDate: x.date, seatsTotal: x.seatsLeft, seatsTaken: 0, externalId: x.registrationId,
+            days: d ? realDays(c.title, x.date, d.days) : null, venue: d?.venue ?? null,
+          };
+        }),
       );
       offerCount++;
       sessionCount += list.length;

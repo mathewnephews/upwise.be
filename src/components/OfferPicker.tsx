@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { day, money, plural } from "@/i18n/format";
 import type { OfferInfo } from "@/lib/catalog";
+import { Schedule } from "./Schedule";
 
 type Props = {
   lang: Locale;
@@ -75,6 +76,7 @@ export function OfferPicker({ lang, slug, offers, t }: Props) {
                           onClick={() => setSel({ o: o.id, s: s.id })}
                         >
                           {day(s.date, lang)}
+                          {s.days && s.days.length > 1 && <span className="left">{plural(t.course.days, s.days.length)}</span>}
                           <span className="left">
                             {s.seatsLeft > 0 ? plural(t.common.seatsLeft, s.seatsLeft) : t.common.full}
                           </span>
@@ -96,8 +98,9 @@ export function OfferPicker({ lang, slug, offers, t }: Props) {
             <div className="small">
               {offer.provider}
               <br />
-              {day(session.date, lang)} · {where(offer)}
+              {where(offer)}
             </div>
+            <Schedule date={session.date} days={session.days} venue={session.venue} city={where(offer)} lang={lang} />
             <div className="field small" style={{ fontWeight: 600 }}>
               {t.course.participants}
               <div className="stepper">

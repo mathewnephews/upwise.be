@@ -192,8 +192,9 @@ async function sendBookingMails(lang: Locale, reference: string, d: z.infer<type
       reference,
       course: sess.courseTitle,
       provider: sess.provider,
-      date: day(sess.date, lang, true),
-      place: sess.city ?? "Online",
+      // One line per day, e.g. a course on three Saturdays.
+      date: sess.days?.map((x) => `${day(x.date, lang, true)} ${x.start}–${x.end}`).join("\n") ?? day(sess.date, lang, true),
+      place: sess.venue ?? sess.city ?? "Online",
       participants: d.participants.join(", "),
       price,
       company: d.companyName,

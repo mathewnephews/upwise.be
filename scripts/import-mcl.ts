@@ -5,9 +5,11 @@
  *   npm run import:mcl
  *   npm run import:mcl -- saved-page.html   # parse a downloaded copy instead
  *
- * The calendar has no prices, durations or descriptions; the seed fills in what it can.
+ * It then reads times, extra days and addresses from the registration pages (import-mcl-details.ts).
+ * There are no prices or descriptions; the seed fills in what it can.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { importDetails } from "./import-mcl-details";
 
 const URL = "https://mclopleidingen.be/opleidingskalender/";
 
@@ -81,6 +83,7 @@ async function main() {
     JSON.stringify({ source: URL, importedAt: new Date().toISOString().slice(0, 10), courses }, null, 1) + "\n",
   );
   console.log(`Saved ${courses.length} courses and ${dates} dates to seed/mcl.json`);
+  await importDetails(courses);
 }
 
 if (process.argv[1]?.endsWith("import-mcl.ts")) {
