@@ -71,7 +71,7 @@ label.field { font-size: 14px; font-weight: 600; display: grid; gap: 4px; }
 .logo i::after { content: ""; position: absolute; inset: 7px 6px; border-top: 4px solid #fff; border-bottom: 4px solid #fff; }
 .logo .tld { opacity: 0.6; font-weight: 600; }
 .top nav { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; align-items: center; }
-.top nav a { text-decoration: none; font-weight: 500; padding: 10px 0; }
+.top nav a { text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 0; }
 .top .book { padding: 0 16px; }
 .langs { display: flex; gap: 2px; background: #ffffff22; border-radius: 10px; padding: 3px; }
 .langs a { text-decoration: none; padding: 6px 9px; border-radius: 7px; font-size: 14px; text-transform: uppercase; font-weight: 600; }
@@ -254,7 +254,13 @@ details.panel[open] > summary { margin-bottom: 4px; }
 .top .login svg { width: 26px; height: 26px; }
 .top .login:hover { background: #ffffff44; }
 /* The "book" button repeats "find a course": drop it before the header has to wrap. */
-@media (max-width: 1180px) { .top .book { display: none; } }
+@media (max-width: 1360px) { .top .book { display: none; } }
+/* Below this the menu gets its own line; French labels are the longest. */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .top { row-gap: 0; }
+  .top nav { order: 3; width: 100%; margin-left: 0; }
+  .top .login { margin-left: auto; }
+}
 @media (max-width: 760px) { .top .login { margin-left: auto; } .top .langs { margin-left: 0; } }
 
 /* light/dark switch: shows the moon in the light view and the sun in the dark view */
@@ -291,3 +297,10 @@ details.panel[open] > summary { margin-bottom: 4px; }
 .roledialog .close:hover { background: var(--blue2); }
 .roledialog .foot { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 18px; }
 @media (max-width: 620px) { .roles { grid-template-columns: 1fr; } .rolegroup { padding: 14px; } }
+/* Keep logo, buttons and languages on one line on phones. */
+@media (max-width: 480px) {
+  .top { column-gap: 6px; }
+  .logo { font-size: 20px; }
+  .langs a { padding: 6px; font-size: 13px; }
+}
+@media (max-width: 380px) { .top .logo .tld { display: none; } }
