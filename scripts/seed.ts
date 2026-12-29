@@ -212,6 +212,28 @@ const provider = {
     "Approved training in forklifts, safety, first aid and Code 95. Hands-on, with instructors who know the shop floor, at their own sites or at your company.",
 };
 
+/**
+ * Who a course is for, from MCL's own topic pages (mclopleidingen.be/opleidingen/heftruck, /ehbo
+ * and /veiligheid). MCL has no page per course, so this stays at topic level.
+ */
+function audienceOf(title: string, category: string): L3 | null {
+  if (/heftruck|chariot [ée]l[ée]vateur/i.test(title)) {
+    return [
+      "Beginners en ervaren bestuurders die hun kennis willen opfrissen, zoals magazijnmedewerkers, chauffeurs en logistiek medewerkers.",
+      "Débutants et conducteurs expérimentés qui veulent rafraîchir leurs connaissances, comme les magasiniers, chauffeurs et collaborateurs logistiques.",
+      "Beginners and experienced drivers who want to refresh their knowledge, such as warehouse staff, truck drivers and logistics staff.",
+    ];
+  }
+  if (category !== "Code 95" && /EHBO/.test(title)) {
+    return [
+      "Particulieren, medewerkers van bedrijven en verenigingen die in noodsituaties willen kunnen helpen.",
+      "Particuliers, collaborateurs d'entreprises et associations qui veulent pouvoir aider en cas d'urgence.",
+      "Individuals, company staff and associations who want to be able to help in an emergency.",
+    ];
+  }
+  return null;
+}
+
 /** Courses taught in French have a French title on MCL's calendar. */
 const isFrench = (t: string) =>
   /^(Chariot|Nacelle|Pont Roulant|Arrimage|Temps de|Situation d|Conduite|Code de la route|Premiers Secours)/i.test(t);
@@ -232,6 +254,9 @@ function duration(title: string, category: string): L3 | null {
 function certificate(title: string, category: string): L3 | null {
   if (category === "Code 95") return ["Attest Code 95 (7 uur)", "Attestation Code 95 (7 heures)", "Code 95 certificate (7 hours)"];
   if (/^VCA (Basis|VOL)/.test(title)) return ["VCA-diploma, 10 jaar geldig", "Diplôme VCA, valable 10 ans", "VCA diploma, valid 10 years"];
+  // MCL's topic pages promise these certificates.
+  if (/heftruck|chariot [ée]l[ée]vateur/i.test(title)) return ["Officieel heftruckcertificaat", "Certificat officiel de cariste", "Official forklift certificate"];
+  if (/EHBO/.test(title)) return ["Officieel EHBO-certificaat", "Certificat officiel de secourisme", "Official first aid certificate"];
   return null;
 }
 
@@ -302,6 +327,7 @@ async function main() {
     const req = requirementsByMclCategory[c.category];
     const dur = duration(c.title, c.category);
     const cert = certificate(c.title, c.category);
+    const audience = audienceOf(c.title, c.category) ?? cat.audience;
     const [course] = await db
       .insert(s.courses)
       .values({
@@ -311,7 +337,7 @@ async function main() {
         summaryNl: summary[0], summaryFr: summary[1], summaryEn: summary[2],
         durationNl: dur?.[0], durationFr: dur?.[1], durationEn: dur?.[2],
         certificateNl: cert?.[0], certificateFr: cert?.[1], certificateEn: cert?.[2],
-        audienceNl: cat.audience[0], audienceFr: cat.audience[1], audienceEn: cat.audience[2],
+        audienceNl: audience[0], audienceFr: audience[1], audienceEn: audience[2],
         requirementsNl: req?.[0], requirementsFr: req?.[1], requirementsEn: req?.[2],
       })
       .returning({ id: s.courses.id });

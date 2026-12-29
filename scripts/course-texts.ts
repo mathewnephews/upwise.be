@@ -3,6 +3,9 @@
  * rule that fits wins, so specific rules come first. Courses without a match keep the general
  * text of their category (see seed.ts).
  *
+ * Forklift and first aid follow MCL's own topic pages; MCL publishes no text per course, so the
+ * other descriptions are ours, based on the course name.
+ *
  * Course names stay in the provider's language, and search looks in the description too. So use
  * the everyday word for the subject in each language: that is how a French or English visitor
  * finds a course with a Dutch name.
@@ -118,9 +121,9 @@ const rules: [RegExp, L3][] = [
     "Drive and stack safely with a reach truck, the narrow truck for high warehouse racks.",
   ]],
   [/heftruck|chariot [ée]l[ée]vateur/i, [
-    "Veilig rijden, heffen en stapelen met een heftruck.",
-    "Conduire, lever et gerber en sécurité avec un chariot élévateur (clark).",
-    "Drive, lift and stack safely with a forklift.",
+    "Veilig en efficiënt leren werken met een heftruck: veilig rijden en correct stapelen, in realistische werksituaties.",
+    "Apprendre à travailler en sécurité et efficacement avec un chariot élévateur (clark) : bien conduire et gerber, dans des situations de travail réalistes.",
+    "Learn to work safely and efficiently with a forklift: safe driving and correct stacking, in realistic work situations.",
   ]],
   [/stapelaar/i, [
     "Pallets veilig verplaatsen en stapelen met een elektrische stapelaar.",
@@ -175,9 +178,9 @@ const rules: [RegExp, L3][] = [
     "Refresh your first aid skills as a first aider in your company.",
   ]],
   [/EHBO/i, [
-    "Leren helpen bij een ongeval of ziekte op het werk, als hulpverlener in je bedrijf.",
-    "Formation de base en secourisme : aider en cas d'accident ou de malaise au travail.",
-    "Learn to give first aid after an accident or illness at work, as your company's first aider.",
+    "Direct en doeltreffend leren helpen als hulpverlener op het werk, van kleine verwondingen tot levensbedreigende situaties. Je oefent in realistische scenario's.",
+    "Formation de base en secourisme : aider vite et bien au travail, de la petite blessure à la situation vitale. Vous vous exercez dans des scénarios réalistes.",
+    "Learn to give first aid quickly and effectively at work, from small injuries to life-threatening situations. You practise in realistic scenarios.",
   ]],
   [/brandblus/i, [
     "Een beginnende brand veilig blussen met een brandblusser of een ander klein blusmiddel.",
