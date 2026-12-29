@@ -74,7 +74,7 @@ The database lives in this repository as code:
 - `src/db/schema.ts`: tables (categories, providers, courses, offers, sessions, bookings, participants, quote requests, provider applications, and for the portals: users, login tokens and sessions, companies, employees, provider documents, invoices, complaints).
 - `drizzle/`: SQL migrations generated from the schema.
 - `seed/mcl.json`: the training calendar of [MCL Opleidingen](https://mclopleidingen.be/opleidingskalender/) (courses, dates, places, free seats). `npm run import:mcl` downloads a fresh copy.
-- `scripts/seed.ts`: loads `seed/mcl.json` into the database. The calendar has no prices or descriptions, so offers are saved as "price on request" and each course gets a short description of its category. Durations come from the course name where it says so (for example "Heftruck 2 daagse"), and Code 95 modules are 7 hours.
+- `scripts/seed.ts`: loads `seed/mcl.json` into the database. The calendar has no prices or descriptions, so offers are saved as "price on request" and each course gets a short description from `scripts/course-texts.ts` (or its category's text when none fits). Search also looks in these descriptions, so a French or English visitor finds courses with a Dutch name. Durations come from the course name where it says so (for example "Heftruck 2 daagse"), and Code 95 modules are 7 hours.
 
 The database file itself (`data/upwise.db`) is not committed. It's rebuilt from the migrations and seed with `npm run db:setup`.
 

@@ -14,6 +14,36 @@ export type Role = (typeof roles)[number];
 export const isRole = (r: string): r is Role => (roles as readonly string[]).includes(r);
 export const isProviderRole = (r: Role) => (providerRoles as readonly string[]).includes(r);
 
+/**
+ * Shortcuts on the role pages: a label per language, and either a search word per language or a
+ * category. A shortcut without upcoming courses is hidden.
+ */
+type Topic = { label: Record<Locale, string>; q?: Record<Locale, string>; category?: string };
+const same = (x: string) => ({ nl: x, fr: x, en: x });
+const topics = {
+  forklift: { label: { nl: "Heftruck", fr: "Chariot élévateur", en: "Forklift" }, q: { nl: "heftruck", fr: "chariot élévateur", en: "forklift" } },
+  reachtruck: { label: { nl: "Reachtruck", fr: "Reach truck", en: "Reach truck" }, q: { nl: "reachtruck", fr: "reach truck", en: "reach truck" } },
+  vca: { label: same("VCA"), q: same("VCA") },
+  firstAid: { label: { nl: "EHBO", fr: "Secourisme", en: "First aid" }, q: { nl: "EHBO", fr: "secourisme", en: "first aid" } },
+  fire: { label: { nl: "Brand blussen", fr: "Extincteurs", en: "Fire extinguishers" }, q: { nl: "brandblus", fr: "extincteur", en: "fire extinguisher" } },
+  height: { label: { nl: "Werken op hoogte", fr: "Travail en hauteur", en: "Working at height" }, category: "working-at-height" },
+  electrical: { label: { nl: "BA4 en BA5", fr: "BA4 et BA5", en: "BA4 and BA5" }, category: "electrical-safety" },
+  confined: { label: { nl: "Besloten ruimten", fr: "Espaces confinés", en: "Confined spaces" }, q: { nl: "besloten ruimte", fr: "espace confiné", en: "confined space" } },
+  asbestos: { label: { nl: "Asbest", fr: "Amiante", en: "Asbestos" }, q: { nl: "asbest", fr: "amiante", en: "asbestos" } },
+  code95: { label: same("Code 95"), q: same("Code 95") },
+  communication: { label: { nl: "Communicatie en weerbaarheid", fr: "Communication et résilience", en: "Communication and resilience" }, category: "personal-development" },
+} satisfies Record<string, Topic>;
+
+const t = topics;
+export const roleTopics: Record<Role, Topic[]> = {
+  hr: [t.firstAid, t.forklift, t.vca, t.communication],
+  prevention: [t.vca, t.height, t.electrical, t.confined, t.asbestos, t.fire],
+  manager: [t.forklift, t.firstAid, t.vca, t.electrical, t.code95],
+  agency: [t.vca, t.forklift, t.reachtruck, t.code95],
+  centre: [],
+  trainer: [],
+};
+
 type RoleText = {
   /** Short name on the button. */
   name: string;
@@ -30,6 +60,10 @@ type RoleContent = {
   note: string;
   close: string;
   otherRole: string;
+  viewingAs: string;
+  goToPage: string;
+  clear: string;
+  popular: string;
   roles: Record<Role, RoleText>;
 };
 
@@ -42,6 +76,10 @@ const nl: RoleContent = {
   note: "We onthouden dit alleen in je eigen browser.",
   close: "Sluiten",
   otherRole: "Een andere rol?",
+  viewingAs: "Je bekijkt Upwise als",
+  goToPage: "Naar jouw pagina",
+  clear: "Wissen",
+  popular: "Vaak gezocht in jouw rol",
   roles: {
     hr: {
       name: "HR en opleidingen",
@@ -115,6 +153,10 @@ const fr: RoleContent = {
   note: "Ce choix est conservé uniquement dans votre navigateur.",
   close: "Fermer",
   otherRole: "Un autre rôle ?",
+  viewingAs: "Vous consultez Upwise en tant que",
+  goToPage: "Vers votre page",
+  clear: "Effacer",
+  popular: "Souvent recherché dans votre rôle",
   roles: {
     hr: {
       name: "RH et formation",
@@ -188,6 +230,10 @@ const en: RoleContent = {
   note: "We only remember this in your own browser.",
   close: "Close",
   otherRole: "A different role?",
+  viewingAs: "You are viewing Upwise as",
+  goToPage: "Go to your page",
+  clear: "Clear",
+  popular: "Often searched in your role",
   roles: {
     hr: {
       name: "HR and training",

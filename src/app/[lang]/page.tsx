@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseCard } from "@/components/CourseCard";
 import { CategoryIcon, HeroArt } from "@/components/Icons";
+import { RoleBar } from "@/components/RoleBar";
 import { RoleChoice } from "@/components/RoleChoice";
 import { RoleDialog } from "@/components/RoleDialog";
-import { roleContent } from "@/content/roles";
+import { roleContent, roles, type Role } from "@/content/roles";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { plural } from "@/i18n/format";
@@ -20,6 +21,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
   const role = roleContent[lang];
+  const roleNames = Object.fromEntries(roles.map((r) => [r, role.roles[r].name])) as Record<Role, string>;
   const [cats, cities, stats, soon] = await Promise.all([
     getCategories(lang),
     getCities(),
@@ -38,6 +40,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className="hero band">
         <div className="wrap">
           <div>
+            <RoleBar lang={lang} names={roleNames} label={role.viewingAs} go={role.goToPage} clear={role.clear} />
             <p className="eyebrow">{t.home.slogan}</p>
             <h1>{t.home.title}</h1>
             <p className="lead">{t.home.lead}</p>

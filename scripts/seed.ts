@@ -6,7 +6,7 @@
  *
  * The calendar lists courses, dates, places and free seats, but no prices or descriptions.
  * Offers are therefore saved without a price ("price on request"), and each course gets a
- * short description of its category.
+ * short description from course-texts.ts, or its category's text when none fits.
  */
 import { readFileSync } from "node:fs";
 import { createClient } from "@libsql/client";
@@ -14,6 +14,7 @@ import { drizzle } from "drizzle-orm/libsql";
 import * as s from "../src/db/schema";
 import { commissionBps } from "../src/lib/commercial";
 import { provinceRegion } from "../src/lib/markets";
+import { courseText } from "./course-texts";
 import type { McCourse } from "./import-mcl";
 
 const client = createClient({
@@ -290,7 +291,14 @@ async function main() {
     let slug = slugify(c.title);
     for (let i = 2; slugs.has(slug); i++) slug = `${slugify(c.title)}-${i}`;
     slugs.add(slug);
-    const summary = summaryByMclCategory[c.category] ?? cat.summary;
+    const own = courseText(c.title);
+    const general = summaryByMclCategory[c.category];
+    // Code 95 modules also mention that they count towards the mandatory hours.
+    const summary: L3 = own
+      ? c.category === "Code 95"
+        ? [`${own[0]} ${general[0]}`, `${own[1]} ${general[1]}`, `${own[2]} ${general[2]}`]
+        : own
+      : (general ?? cat.summary);
     const req = requirementsByMclCategory[c.category];
     const dur = duration(c.title, c.category);
     const cert = certificate(c.title, c.category);
