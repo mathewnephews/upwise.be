@@ -79,7 +79,7 @@ const nl: RoleContent = {
   viewingAs: "Je bekijkt Upwise als",
   goToPage: "Naar jouw pagina",
   clear: "Wissen",
-  popular: "Vaak gezocht in jouw rol",
+  popular: "Opleidingen voor jouw rol",
   roles: {
     hr: {
       name: "HR en opleidingen",
@@ -156,7 +156,7 @@ const fr: RoleContent = {
   viewingAs: "Vous consultez Upwise en tant que",
   goToPage: "Vers votre page",
   clear: "Effacer",
-  popular: "Souvent recherché dans votre rôle",
+  popular: "Formations pour votre rôle",
   roles: {
     hr: {
       name: "RH et formation",
@@ -233,7 +233,7 @@ const en: RoleContent = {
   viewingAs: "You are viewing Upwise as",
   goToPage: "Go to your page",
   clear: "Clear",
-  popular: "Often searched in your role",
+  popular: "Courses for your role",
   roles: {
     hr: {
       name: "HR and training",
